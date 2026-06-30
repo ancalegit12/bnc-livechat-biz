@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SecConfig>
+	<!-- 是否进行URL校验 -->
+	<isCheckUrl>true</isCheckUrl>
+	<!-- 是否进行header XSS校验 -->
+	<isCheckXSSHeader>true</isCheckXSSHeader>
+	<!-- 是否进行parameter XSS校验 -->
+	<isCheckXSSParameter>true</isCheckXSSParameter>
+	<!-- 是否进行parameter XXE校验 -->
+	<isCheckXXE>true</isCheckXXE>
+	<!-- 是否进行parameter SQL校验 -->
+	<isCheckSQLParameter>true</isCheckSQLParameter>
+	<!-- 是否进行parameter fileRead校验 -->
+	<isCheckFileReadParameter>true</isCheckFileReadParameter>
+	<!-- 是否记录日志 -->
+	<isLog>true</isLog>
+	<!-- 是否中断请求 -->
+	<isChain>true</isChain>
+	<!-- 是否开启XSS字符替换 -->
+	<xssReplace>false</xssReplace>
+	<!-- 是否开启sql encode -->
+	<sqlEncode>false</sqlEncode>	
+	<xssRegexList>
+		<!-- 匹配含有字符： alert( ) -->
+		<regex><![CDATA[alert\s*\(.*\).*]]></regex>
+		<!-- 匹配含有字符： window.location = -->
+		<regex><![CDATA[window\.location\s*=.*]]></regex>
+		<!-- 匹配含有字符：style = x:ex pression ( ) -->
+		<regex><![CDATA[style\s*=.*x:ex.*pres{1,2}ion\s*\(.*\).*]]></regex>
+		<!-- 匹配含有字符： document.cookie -->
+		<regex><![CDATA[document\.co{2}.*]]></regex>
+		<!-- 匹配含有字符： eval( ) -->
+		<regex><![CDATA[eval\s*\(.*\).*]]></regex>
+		<!-- 匹配含有字符： unescape() -->
+		<regex><![CDATA[unescape\s*\(.*\).*]]></regex>
+		<!-- 匹配含有字符： execscript( ) -->
+		<regex><![CDATA[execscript\s*\(.*\).*]]></regex>
+		<!-- 匹配含有字符： msgbox( ) -->
+		<regex><![CDATA[msgbox\s*\(.*\).*]]></regex>
+		<!-- 匹配含有字符： confirm( ) -->
+		<regex><![CDATA[confirm\s*\(.*\).*]]></regex>
+		<!-- 匹配含有字符： prompt( ) -->
+		<regex><![CDATA[prompt\s*\(.*\).*]]></regex>
+		<!-- 匹配含有字符： <script> </script> -->
+		<regex><![CDATA[<script>.*</script>.*]]></regex>
+		<regex><![CDATA[<.*s.*c.*r.*i.*p.*t.*>.*<.*/.*s.*c.*r.*i.*p.*t.*>.*]]></regex>
+		<!--匹配含有字符 *<script .*>* -->
+		<regex><![CDATA[<script.*>.*]]></regex>
+		<!-- 匹配含有字符 *</script>* -->
+		<regex><![CDATA[</script.*]]></regex>			
+		<!-- 匹配含有字符： 含有回车换行 和 <script> </script> -->
+		<regex><![CDATA[[[.&[^a]]|[|a|\n|\r\n|\r|\u0085|\u2028|\u2029]]*<script>.*</script>[[.&[^a]]|[|a|\n|\r\n|\r|\u0085|\u2028|\u2029]]*]]></regex>
+		<!-- 匹配含有字符： html标签格式字符 -->
+		<regex><![CDATA[<(S*?)[^>]*>.*?|<.*? />]]></regex>
+	</xssRegexList>
+	<sqlRegexList>
+		<!-- 匹配含有字符： select语句 -->
+		<regex><![CDATA[\bselect\b[\s\S]*(\b(from|into|load_file|dump_file|outfile|dual|sys_eval|SYS_CONTEXT|UTL_HTTP|IS_MEMBER|HAS_DBACCESS|concat|sleep)\b|(@@VERSION|\buser\b[\s\S]*\(\)|\bdatabase\b[\s\S]*\(\)|\bversion\b[\s\S]*\(\)))]]></regex>
+		<!-- 匹配含有字符： exec语句 -->
+		<regex><![CDATA[\bexec\b[\s\S]*\b(function|xp_cmdshell|sp_oacreate|sp_oamethod|sp_dropextendedproc|sp_password|xp_subdirs|xp_fixeddrives|xp_regwrite|xp_regread|sp_makewebtask)\b]]></regex>
+		<!-- 匹配含有字符： from语句 -->
+		<regex><![CDATA[\bfrom\b[\s\S]*\b(mysql|information_schema|dual|admin|user)\b]]></regex>
+		<!-- 匹配含有字符： insert语句 -->
+		<regex><![CDATA[\binsert\b[\s\S]*\b(into|set)\b]]></regex>
+		<!-- 匹配含有字符： into语句 -->
+		<regex><![CDATA[\binto\b[\s\S]*\b(dump_file|outfile)\b]]></regex>
+		<!-- 匹配含有字符： update语句 -->
+		<regex><![CDATA[\bupdate\b[\s\S]*\bset\b]]></regex>
+		<!-- 匹配含有字符： delete语句 -->
+		<regex><![CDATA[\bdelete\b[\s\S]*\bfrom\b]]></regex>
+		<!-- 匹配含有字符： drop语句 -->
+		<regex><![CDATA[\bdrop\b[\s\S]*\b(table|procedure|index)\b]]></regex>
+		<!-- 匹配含有字符：union语句 -->
+		<regex><![CDATA[\bunion\b[\s\S]*\bselect\b]]></regex>
+		<!-- 匹配含有字符：EXTRACTVALUE()语句 -->
+		<regex><![CDATA[\bEXTRACTVALUE\b[\s\S]*\([\s\S]*\bCONCAT\b[\s\S]*\([\s\S]*\)\)]]></regex>
+		<!-- 匹配含有字符：UPDATEXML()语句 -->
+		<regex><![CDATA[\bUPDATEXML\b[\s\S]*\([\s\S]*\bCONCAT\b[\s\S]*\([\s\S]*\)\)]]></regex>
+		<!-- 匹配含有字符：ORD()语句 -->
+		<regex><![CDATA[\bORD\b[\s\S]*\([\s\S]*\bMID\b[\s\S]*\([\s\S]*\)\)]]></regex>
+		<!-- 匹配含有字符：sleep()语句 -->
+		<regex><![CDATA[\bif\b[\s\S]*\([\s\S]*\bsleep\b[\s\S]*\([\s\S]*\)\)]]></regex>		
+		<!-- 匹配含有字符：group by语句 -->
+		<regex><![CDATA[\bgroup\b[\s\S]*\bby\b[\s\S]*\bCONCAT\b[\s\S]*\([\s\S]*\)]]></regex>		
+	</sqlRegexList>
+	<xxeRegexList>
+		<!-- 匹配含有字符： 外部实体 -->
+		<regex><![CDATA[<![ELEMENT|ENTITY|DOCTYPE].*SYSTEM.*]]></regex>
+		<!-- 匹配含有字符： include包含外部资源 -->
+		<regex><![CDATA[<.*:include.*href.*]]></regex>
+	</xxeRegexList>
+	<fileReadRegexList>
+		<!-- 匹配含有字符： /../../../ -->
+		<regex><![CDATA[/(../)+.*]]></regex>
+		<!-- 匹配含有字符： unix系统目录 -->
+		<regex><![CDATA[^/(etc|proc|sys|var/log)(/|$)]]></regex>	
+	</fileReadRegexList>	
+</SecConfig>

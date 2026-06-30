@@ -1,0 +1,66 @@
+apollo:
+  bootstrap:
+    eagerLoad.enabled: false
+    enabled : false
+    namespaces: application
+  meta: http://192.168.98.52:8080/
+
+dubbo:
+  registry:
+    address: nacos://127.0.0.1:8848
+    check: false
+  protocol:
+    name: dubbo
+    port: 2098
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+#      location: /data/tmp
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+
+  # redis 配置
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 4
+    timeout: 1000000
+    jedis:
+      pool:
+        max-wait: 1000ms
+        max-active: 200
+        max-idle: 30
+        min-idle: 0
+
+red:
+  packet:
+    group:
+      message:
+        prompt: BNC红包{0}
+        push:
+          desc: BNC红包{0}
+
+# 特征
+feature:
+  baseUrl: http://192.168.98.52:49122
+  dataReportSwitch: true
+
+query:
+  es:
+    cache-forward-expire-section: 82800000
+    cache-expire-section: 86400000
+    history-section: 432000000
+
+group:
+  white:
+    uid:
+      list: '1,2,3'
+      switch: true

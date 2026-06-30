@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: bnc-livechat-biz
+  profiles:
+    active: local
+app:
+  group: #配置业务域和系统域英文标识，具体参考 http://192.168.3.247:8888/systemcode/walle/buscode
+    business: xxx
+    system: bnc-livechat-biz
+  owner: yangfei@akulaku.com #邮箱
+
+server:
+  port: 11020
+  servlet:
+      context-path: /livechat
+  tomcat:
+    max-threads: 1600
+    min-spare-threads: 36

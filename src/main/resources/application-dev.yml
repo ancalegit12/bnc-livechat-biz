@@ -1,0 +1,26 @@
+apollo:
+  bootstrap:
+    eagerLoad.enabled: false
+    enabled : false
+    namespaces: application
+  meta: http://192.168.98.52:8080/
+
+dubbo:
+  registry:
+    address: nacos://127.0.0.1:8848
+    check: false
+  protocol:
+    name: dubbo
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+#      location: /data/tmp
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
